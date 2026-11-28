@@ -11,14 +11,13 @@ export default function PrivacyPage() {
     <main className="inner-page legal-page">
       <PageHeading
         title="Política de privacidad."
-        description="La política vigente debe conservar su texto legal aprobado durante la migración al nuevo sitio."
+        description="Conoce cómo protegemos tus datos personales y los canales para ejercer tus derechos."
       />
       <section className="legal-document page-wrap">
         <p>
-          El inventario recibido confirma que existe una política de privacidad
-          en el sitio actual, pero no contiene su texto completo. Para evitar
-          sustituirla por contenido incompleto, consulta la versión vigente
-          mientras se incorpora su copia aprobada.
+          Consulta nuestra política de tratamiento de datos personales para
+          conocer los fines de su uso, las medidas de protección y los canales
+          de atención relacionados con tu información.
         </p>
         <a
           className="button button--violet"

@@ -52,7 +52,7 @@ export function ProjectCard({
           <div className="project-card__title-row">
             <h3>{project.name}</h3>
             <span className="project-card__state">
-              {project.state === "delivered" ? "Entregado" : "Consultar disponibilidad"}
+              {project.state === "delivered" ? "Entregado" : "Ver proyecto"}
             </span>
           </div>
           <p>{project.summary}</p>

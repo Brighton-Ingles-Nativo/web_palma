@@ -8,9 +8,12 @@ import { ProjectExplorer } from "@/components/project-explorer";
 import { SectionTitle } from "@/components/section-title";
 
 export default function Home() {
-  const featuredProjects = ["puerto-madero", "puerto-palmeras", "illary"]
+  const featuredProjects = ["puerto-madero", "hacienda-la-ensenada", "illary"]
     .map((slug) => activeProjects.find((project) => project.slug === slug))
     .filter((project) => project !== undefined);
+  const featuredAdvances = ["madero-portico.webp", "illary-tuberias.webp"]
+    .map((image) => advances.find((advance) => advance.image.endsWith(image)))
+    .filter((advance) => advance !== undefined);
 
   return (
     <main>
@@ -35,8 +38,8 @@ export default function Home() {
               un lugar para ti.
             </h1>
             <p>
-              Proyectos de playa, ciudad y campo para explorar con calma y elegir con
-              información.
+              Lotes de playa, ciudad, campo y comerciales para vivir o invertir en
+              Arequipa y Moquegua.
             </p>
             <div className="home-hero__actions">
               <Link className="button button--orange" href="/proyectos">
@@ -59,8 +62,8 @@ export default function Home() {
         <div className="featured-projects__heading">
           <SectionTitle
             id="featured-projects-title"
-            title="Proyectos para empezar a explorar."
-            description="Playa, ciudad y campo en Arequipa y Moquegua. Revisa primero estas opciones y compara el catálogo completo."
+            title="Un lugar para cada plan de vida."
+            description="Tu casa cerca del mar, un nuevo comienzo en la ciudad o una escapada al campo. Descubre los proyectos de Palma del Río."
           />
           <Link className="text-link" href="/proyectos">
             Ver todos los proyectos <Icon name="arrow-right" />
@@ -75,22 +78,22 @@ export default function Home() {
 
       <ProjectExplorer
         projects={activeProjects}
-        heading="Encuentra un proyecto por zona y tipo."
-        description="Los proyectos siguen visibles sin filtros. Usa el diagrama y las categorías para acotar la búsqueda."
+        heading="¿Dónde empieza tu próximo capítulo?"
+        description="Encuentra tu lote en Arequipa o Moquegua. Playa, ciudad, campo y espacios comerciales para hacer realidad tus planes."
       />
 
       <section className="advances-section">
         <div className="page-wrap">
           <div className="section-heading section-heading--split">
-            <h2>Un registro del proyecto.</h2>
+            <h2>Tus planes toman forma.</h2>
             <p>
-              El material disponible no incluye fecha ni etapa confirmadas. Se
-              muestran solo los registros que pueden atribuirse a un proyecto.
+              Acompaña las obras de Illary y Puerto Madero: accesos, redes de
+              servicios y espacios de encuentro para una nueva forma de vivir.
             </p>
           </div>
           <div className="advance-strip">
-            {advances.map((advance) => (
-              <article className="advance-card" key={advance.image}>
+            {featuredAdvances.map((advance) => (
+              <Link className="advance-card" key={advance.image} href={"/avances-de-obra#" + advance.projectSlug}>
                 <div className="advance-card__image">
                   <Image
                     src={advance.image}
@@ -101,13 +104,13 @@ export default function Home() {
                 </div>
                 <div className="advance-card__meta">
                   <span>{advance.project}</span>
-                  <span>{advance.date ?? "Fecha por confirmar"}</span>
+                  <span>{advance.activity}</span>
                 </div>
                 <h3>{advance.title}</h3>
-              </article>
+              </Link>
             ))}
             <Link className="advance-card advance-card--more" href="/avances-de-obra">
-              <span>Consulta los registros disponibles</span>
+              <span>Recorre los avances de obra</span>
               <Icon name="arrow-up-right" />
             </Link>
           </div>
@@ -117,8 +120,8 @@ export default function Home() {
       <section className="quality-section">
         <div className="quality-section__inner page-wrap">
           <SectionTitle
-            title="Calidad que puedes consultar."
-            description="La documentación corporativa disponible se abre directamente para que revises su contenido completo."
+            title="Comprometidos con hacer las cosas bien."
+            description="La calidad guía nuestro trabajo y la relación con nuestros clientes. Conoce los compromisos de nuestro sistema de gestión."
           />
           <div className="quality-section__links">
             <a
@@ -144,8 +147,8 @@ export default function Home() {
       <section className="project-knowledge page-wrap">
         <div className="project-knowledge__intro">
           <SectionTitle
-            title="Explora cada proyecto desde lo concreto."
-            description="La ubicación, los planos y los modelos aparecen junto al proyecto al que pertenecen."
+            title="El primer paso empieza contigo."
+            description="Te acompañamos a encontrar un proyecto que conecte con tu forma de vivir, tus planes y el lugar que imaginas."
           />
           <Link className="text-link" href="/proyectos">
             Ir al catálogo completo <Icon name="arrow-right" />
@@ -155,24 +158,24 @@ export default function Home() {
           <Link className="knowledge-step" href="/proyectos">
             <span className="knowledge-step__icon"><Icon name="compass" /></span>
             <div>
-              <h3>Empieza por la zona</h3>
-              <p>Arequipa y Moquegua, con el lugar de cada proyecto indicado.</p>
+              <h3>Elige tu entorno</h3>
+              <p>El mar de Punta de Bombón, el campo de Mejía o la ciudad de Moquegua.</p>
             </div>
             <Icon name="arrow-up-right" />
           </Link>
           <Link className="knowledge-step" href="/proyectos">
             <span className="knowledge-step__icon"><Icon name="document" /></span>
             <div>
-              <h3>Revisa sus recursos</h3>
-              <p>Planos y documentos agrupados dentro de la ficha correspondiente.</p>
+              <h3>Conoce tu próximo lote</h3>
+              <p>Revisa su ubicación, distribución y espacios. Resuelve tus dudas con un asesor.</p>
             </div>
             <Icon name="arrow-up-right" />
           </Link>
           <Link className="knowledge-step" href="/proyectos">
             <span className="knowledge-step__icon"><Icon name="building" /></span>
             <div>
-              <h3>Conoce los modelos</h3>
-              <p>Viviendas vinculadas a los proyectos donde están disponibles.</p>
+              <h3>Imagina tu casa</h3>
+              <p>Descubre modelos pensados para disfrutar la playa, el campo y la vida en ciudad.</p>
             </div>
             <Icon name="arrow-up-right" />
           </Link>
@@ -183,8 +186,8 @@ export default function Home() {
         <div className="models-section__inner page-wrap">
           <div className="models-section__copy">
             <SectionTitle
-              title="Imagina cómo puede sentirse."
-              description="Los modelos de vivienda acompañan a cada proyecto; los renders se identifican como imágenes referenciales."
+              title="Dale forma a tu manera de vivir."
+              description="Espacios para reunirte, descansar y disfrutar. Inspírate con los modelos de vivienda de nuestros proyectos."
             />
             <div className="model-projects">
               <Link href="/proyectos/puerto-madero">
@@ -194,7 +197,12 @@ export default function Home() {
               </Link>
               <Link href="/proyectos/illary">
                 <span>Residencial Illary</span>
-                <strong>Explora sus modelos de vivienda</strong>
+                <strong>Killary · Mayu · Suyai y más</strong>
+                <Icon name="arrow-up-right" />
+              </Link>
+              <Link href="/proyectos/hacienda-la-ensenada">
+                <span>Hacienda La Ensenada</span>
+                <strong>Hyggie · Fika · Lagom</strong>
                 <Icon name="arrow-up-right" />
               </Link>
             </div>
@@ -213,15 +221,15 @@ export default function Home() {
 
       <section className="programs-section page-wrap">
         <SectionTitle
-          title="Dos programas, con propósitos distintos."
-          description="Club Palma y el club de amenidades de Illary no son lo mismo. Cada uno tiene su espacio y sus condiciones."
+          title="Más momentos para compartir."
+          description="Recomienda con Club Palma o descubre los espacios de encuentro de Illary. Dos formas de acercarte a la comunidad de Palma del Río."
         />
         <div className="programs-grid">
           <article className="program-panel program-panel--referrals">
             <h3>Club Palma</h3>
             <p>
-              Programa de referidos. Consulta sus requisitos, beneficios y
-              condiciones vigentes.
+              Comparte tu recomendación y accede a premios, sorteos y beneficios
+              por ser parte de nuestro programa de referidos.
             </p>
             <Link className="text-link" href="/club-palma">
               Conocer Club Palma <Icon name="arrow-right" />
@@ -230,8 +238,8 @@ export default function Home() {
           <article className="program-panel program-panel--illary">
             <h3>Club de amenidades de Illary</h3>
             <p>
-              Un conjunto de espacios recreativos que forma parte de la propuesta
-              del proyecto.
+              Green Valley reúne piscina tipo playa, parrillas, gimnasio y
+              espacios para disfrutar en familia en nuestro residencial de Moquegua.
             </p>
             <Link className="text-link" href="/proyectos/illary">
               Ver Illary <Icon name="arrow-right" />

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Palma del Río",
   },
   description:
-    "Explora proyectos de playa, ciudad y campo de Palma del Río en Arequipa y Moquegua.",
+    "Descubre lotes de playa, ciudad, campo y comerciales de Palma del Río en Arequipa y Moquegua. Conoce nuestros proyectos y encuentra tu próximo comienzo.",
 };
 
 export default function RootLayout({
