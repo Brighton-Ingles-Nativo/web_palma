@@ -12,7 +12,7 @@ const inquiryTypes = [
   "Otra consulta",
 ];
 
-export function ContactForm({ defaultReason = "" }: { defaultReason?: string }) {
+export function ContactForm({ defaultReason = "", defaultMessage = "" }: { defaultReason?: string; defaultMessage?: string }) {
   const [openedEmail, setOpenedEmail] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -61,7 +61,7 @@ export function ContactForm({ defaultReason = "" }: { defaultReason?: string }) 
         </label>
         <label className="form-grid__wide">
           <span>Mensaje</span>
-          <textarea name="message" rows={4} required />
+          <textarea name="message" rows={4} defaultValue={defaultMessage} required />
         </label>
       </div>
       <label className="form-consent">

@@ -5,6 +5,7 @@ import { ProjectExplorer } from "@/components/project-explorer";
 import { PageHeading, SectionTitle } from "@/components/section-title";
 import { Icon } from "@/components/icon";
 import { ContactPrompt } from "@/components/contact-prompt";
+import "./projects.css";
 
 export const metadata = {
   title: "Proyectos",
@@ -13,22 +14,22 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="inner-page">
+    <main className="inner-page projects-catalog">
       <PageHeading
-        title="Proyectos para distintas formas de vivir el sur."
-        description="Compara ubicación, tipo y recursos disponibles. Los datos comerciales que tienen versiones distintas en la web actual no se muestran hasta unificarlos."
+        title="Tu próximo proyecto empieza en el sur."
+        description="Una casa cerca del mar, un hogar en la ciudad, un refugio en el campo o un espacio para tu negocio. Encuentra el lugar que va contigo."
       />
       <ProjectExplorer
         projects={activeProjects}
-        heading="Explora el catálogo."
-        description="Empieza con todos los proyectos y filtra por departamento o tipo."
+        heading="¿Dónde quieres dar el siguiente paso?"
+        description="Descubre nuestros proyectos en Arequipa y Moquegua. Elige la zona y el tipo de lote que estás buscando."
       />
 
       <section className="delivered-section page-wrap">
         <div className="delivered-section__heading">
           <SectionTitle
             title="Proyectos entregados."
-            description="Se presentan aparte para distinguirlos de la oferta que se consulta."
+            description="Sierra Dorada forma parte de nuestro recorrido en Arequipa: un proyecto entregado que sigue contando nuestra historia."
           />
           <Link className="text-link" href="/avances-de-obra">
             Ver avances de obra <Icon name="arrow-right" />

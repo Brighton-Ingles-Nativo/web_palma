@@ -11,13 +11,13 @@ export default function ComplaintsPage() {
     <main className="inner-page legal-page">
       <PageHeading
         title="Libro de reclamaciones."
-        description="El formulario y su aviso legal deben conservar el flujo oficial vigente."
+        description="Tu experiencia nos importa. Registra aquí una queja o un reclamo sobre nuestros productos y servicios."
       />
       <section className="legal-document page-wrap">
         <p>
-          El inventario describe el formulario actual, pero no contiene todo su
-          texto legal ni los campos completos. Mientras se integra la versión
-          revisada, puedes abrir el formulario vigente en el sitio actual.
+          Accede al formulario de nuestro Libro de Reclamaciones y comparte los
+          datos de tu caso. La información que nos brindes nos ayudará a atender
+          tu solicitud por el canal correspondiente.
         </p>
         <a
           className="button button--violet"

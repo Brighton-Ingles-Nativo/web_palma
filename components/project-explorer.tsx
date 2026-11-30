@@ -8,12 +8,12 @@ import { ProjectCard } from "@/components/project-card";
 type RegionFilter = "Todo el sur" | ProjectRegion;
 type CategoryFilter = "Todos" | ProjectCategory;
 
-const categories: CategoryFilter[] = ["Todos", "Playa", "Ciudad", "Campo"];
+const categories: CategoryFilter[] = ["Todos", "Playa", "Ciudad", "Campo", "Comercial"];
 
 export function ProjectExplorer({
   projects,
   heading = "Encuentra tu próximo lugar.",
-  description = "Explora cada proyecto por zona y forma de vivir. Todos están visibles desde el inicio.",
+  description = "Elige entre playa, ciudad, campo y espacios comerciales en Arequipa y Moquegua.",
   compact = false,
 }: {
   projects: Project[];
@@ -41,7 +41,7 @@ export function ProjectExplorer({
       aria-labelledby="explorer-heading"
     >
       <div className="page-wrap">
-        <div className="section-heading section-heading--split">
+        <div className="section-heading section-heading--split pt-8">
           <h2 id="explorer-heading">{heading}</h2>
           <p>{description}</p>
         </div>
