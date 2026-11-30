@@ -86,8 +86,8 @@
   --page-width: 1440px;
   --page-gutter: clamp(20px, 5.25vw, 88px);
   --section-space: clamp(78px, 10vw, 148px);
-  --font-body: var(--font-manrope), "Avenir Next", Avenir, sans-serif;
-  --font-editorial: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-nunito-sans), "Avenir Next", Avenir, sans-serif;
+  --font-editorial: var(--font-montserrat), Georgia, serif;
   color-scheme: light;
 }
 
@@ -360,8 +360,8 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-white: var(--white);
-  --font-sans: var(--font-manrope);
-  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-nunito-sans);
+  --font-display: var(--font-montserrat);
 }
 
 * {

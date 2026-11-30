@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope, Newsreader } from "next/font/google";
+import { Nunito_Sans, Montserrat } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { PaletteSwitcher } from "@/components/palette-switcher";
 import { defaultPalette, paletteInitScript } from "@/lib/palettes";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const nunitosans = Nunito_Sans({
+  variable: "--font-nunito-sans",
   subsets: ["latin"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
 });
 
@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-PE"
-      className={manrope.variable + " " + newsreader.variable}
+      className={nunitosans.variable + " " + montserrat.variable}
       data-palette={defaultPalette}
       suppressHydrationWarning
     >
