@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { activeProjects, advances } from "@/lib/data";
 import { ContactPrompt } from "@/components/contact-prompt";
+import { HomeIntro } from "@/components/home-intro";
 import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectExplorer } from "@/components/project-explorer";
@@ -17,46 +18,7 @@ export default function Home() {
 
   return (
     <main>
-      <section className="home-hero" aria-labelledby="home-title">
-        <Image
-          className="home-hero__image"
-          src="/images/proyectos/modelo-vivienda-playa.png"
-          alt="Render referencial de una vivienda de playa con terraza y piscina"
-          fill
-          priority
-          sizes="100vw"
-        />
-        <div className="home-hero__veil" />
-        <div className="home-hero__content page-wrap">
-          <div className="home-hero__copy">
-            <span className="home-hero__location">
-              <Icon name="pin" /> Arequipa · Moquegua
-            </span>
-            <h1 id="home-title">
-              El sur tiene
-              <br />
-              un lugar para ti.
-            </h1>
-            <p>
-              Lotes de playa, ciudad, campo y comerciales para vivir o invertir en
-              Arequipa y Moquegua.
-            </p>
-            <div className="home-hero__actions">
-              <Link className="button button--orange" href="/proyectos">
-                Ver proyectos <Icon name="arrow-right" />
-              </Link>
-              <Link className="hero-secondary-link" href="/contacto">
-                Hablar con un asesor
-              </Link>
-            </div>
-          </div>
-          <div className="home-hero__photo-credit">Modelo de playa · render referencial</div>
-        </div>
-        <a className="home-hero__scroll" href="#proyectos" aria-label="Bajar a proyectos">
-          <span>Explorar</span>
-          <span className="home-hero__scroll-line" />
-        </a>
-      </section>
+      <HomeIntro />
 
       <section className="featured-projects page-wrap">
         <div className="featured-projects__heading">
