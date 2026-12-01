@@ -677,7 +677,7 @@ img {
 .home-intro__palm--left-outer {
   bottom: -10svh;
   left: -17vw;
-  width: clamp(490px, 20vw, 260px);
+  width: 490px;
   --palm-rotation: 28deg;
   --palm-delay: 90ms;
 }
@@ -686,7 +686,7 @@ img {
   bottom: -20svh;
   left: -12vw;
 
-  width: clamp(520px, 11vw, 165px);
+  width: 520px;
   --palm-rotation: 53deg;
   --palm-delay: 190ms;
 }
@@ -694,7 +694,7 @@ img {
 .home-intro__palm--right-inner {
   right: -25vw;
   bottom: -12svh;
-  width: clamp(500px, 11vw, 165px);
+  width: 500px;
   --palm-rotation: -35deg;
   --palm-delay: 145ms;
 }
@@ -702,7 +702,7 @@ img {
 .home-intro__palm--right-middle {
   right: -10vw;
   bottom: -25svh;
-  width: clamp(440px, 16vw, 235px);
+  width: 440px;
   --palm-rotation: -25deg;
   --palm-delay: 250ms;
 }
@@ -710,7 +710,7 @@ img {
 .home-intro__palm--right-outer {
   right: 1vw;
   bottom: -10svh;
-  width: clamp(240px, 11vw, 170px);
+  width: 240px;
   --palm-rotation: -55deg;
   --palm-delay: 330ms;
 }
