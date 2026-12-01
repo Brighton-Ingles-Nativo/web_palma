@@ -83,8 +83,7 @@
   --white-a88: color-mix(in srgb, var(--white) 88%, transparent);
   --white-a90: color-mix(in srgb, var(--white) 90%, transparent);
 
-  --page-width: 1440px;
-  --page-gutter: clamp(20px, 5.25vw, 88px);
+  --page-gutter: clamp(20px, 2.3vw, 40px);
   --section-space: clamp(78px, 10vw, 148px);
   --font-body: var(--font-nunito-sans), "Avenir Next", Avenir, sans-serif;
   --font-editorial: var(--font-montserrat), Georgia, serif;
@@ -427,7 +426,7 @@ img {
 }
 
 .page-wrap {
-  width: min(var(--page-width), 100%);
+  width: 100%;
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
@@ -449,7 +448,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(var(--page-width), 100%);
+  width: 100%;
   min-height: 84px;
   margin-inline: auto;
   padding: 12px var(--page-gutter);
@@ -602,6 +601,83 @@ img {
   height: 260svh;
   margin-top: -84px;
   background: var(--violet);
+}
+
+.home-statement {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding: clamp(110px, 12vw, 176px) var(--page-gutter);
+  background: var(--paper);
+  color: var(--plum);
+}
+
+.home-statement__inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.home-statement__title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(48px, 4.3vw, 120px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.home-statement__line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.home-statement__mark {
+  display: inline-block;
+  width: 1.16em;
+  height: 1.16em;
+  margin-right: 0.08em;
+  background: var(--orange);
+  clip-path: polygon(
+    50% 0, 56% 34%, 73% 5%, 66% 38%, 95% 18%, 75% 46%,
+    100% 50%, 75% 55%, 96% 82%, 66% 63%, 73% 96%, 56% 66%,
+    50% 100%, 44% 66%, 27% 95%, 34% 63%, 4% 82%, 25% 56%,
+    0 50%, 25% 44%, 4% 18%, 34% 38%, 27% 5%, 44% 34%
+  );
+  vertical-align: -0.2em;
+}
+
+.home-statement__icon-slot {
+  display: inline-flex;
+  width: 2em;
+  height: 1.28em;
+  align-items: center;
+  justify-content: center;
+  margin-inline: 0.1em;
+  background: var(--sand);
+  color: var(--plum);
+  vertical-align: -0.22em;
+}
+
+.home-statement__icon {
+  display: block;
+  width: 0.68em;
+  height: 0.68em;
+  animation: home-statement-icon-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes home-statement-icon-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em) rotate(-18deg) scale(0.72);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
 }
 
 .home-intro__stage {
@@ -3145,7 +3221,7 @@ img {
 
 @media (max-width: 850px) {
   :root {
-    --page-gutter: clamp(20px, 5vw, 42px);
+    --page-gutter: clamp(16px, 3.4vw, 26px);
   }
 
   .home-intro {
@@ -3318,6 +3394,31 @@ img {
 @media (max-width: 620px) {
   body {
     font-size: 15px;
+  }
+
+  .home-statement {
+    min-height: 72svh;
+    padding-block: 74px;
+  }
+
+  .home-statement__inner {
+    width: 100%;
+  }
+
+  .home-statement__title {
+    font-size: clamp(34px, 8vw, 52px);
+    letter-spacing: -0.06em;
+    line-height: 1.12;
+  }
+
+  .home-statement__mark {
+    width: 0.94em;
+    height: 0.94em;
+  }
+
+  .home-statement__icon-slot {
+    width: 1.5em;
+    height: 1em;
   }
 
   .home-intro__logo {

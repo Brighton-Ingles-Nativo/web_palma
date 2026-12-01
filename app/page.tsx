@@ -3,6 +3,7 @@ import Link from "next/link";
 import { activeProjects, advances } from "@/lib/data";
 import { ContactPrompt } from "@/components/contact-prompt";
 import { HomeIntro } from "@/components/home-intro";
+import { HomeStatement } from "@/components/home-statement";
 import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectExplorer } from "@/components/project-explorer";
@@ -19,6 +20,7 @@ export default function Home() {
   return (
     <main>
       <HomeIntro />
+      <HomeStatement />
 
       <section className="featured-projects page-wrap">
         <div className="featured-projects__heading">
