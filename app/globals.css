@@ -753,7 +753,7 @@ img {
 .home-intro__palm--left-outer {
   bottom: -10svh;
   left: -17vw;
-  width: 490px;
+  width: clamp(105px, 34.03vw, 490px);
   --palm-rotation: 28deg;
   --palm-delay: 90ms;
 }
@@ -761,8 +761,7 @@ img {
 .home-intro__palm--left-inner {
   bottom: -20svh;
   left: -12vw;
-
-  width: 520px;
+  width: clamp(90px, 36.11vw, 520px);
   --palm-rotation: 53deg;
   --palm-delay: 190ms;
 }
@@ -770,7 +769,7 @@ img {
 .home-intro__palm--right-inner {
   right: -25vw;
   bottom: -12svh;
-  width: 500px;
+  width: clamp(90px, 34.72vw, 500px);
   --palm-rotation: -35deg;
   --palm-delay: 145ms;
 }
@@ -778,7 +777,7 @@ img {
 .home-intro__palm--right-middle {
   right: -10vw;
   bottom: -25svh;
-  width: 440px;
+  width: clamp(95px, 30.56vw, 440px);
   --palm-rotation: -25deg;
   --palm-delay: 250ms;
 }
@@ -786,9 +785,46 @@ img {
 .home-intro__palm--right-outer {
   right: 1vw;
   bottom: -10svh;
-  width: 240px;
+  width: clamp(70px, 16.67vw, 240px);
   --palm-rotation: -55deg;
   --palm-delay: 330ms;
+}
+
+@media (max-width: 1100px) {
+  .home-intro__palm--left-outer {
+    left: -33svh;
+    bottom: -23svh;
+    width: clamp(260px, 44svh, 500px);
+    --palm-rotation: 28deg;
+  }
+
+  .home-intro__palm--left-inner {
+    left: -8vw;
+    bottom: -7svh;
+    width: clamp(150px, 22svh, 260px);
+    --palm-rotation: 53deg;
+  }
+
+  .home-intro__palm--right-inner {
+    right: -44svh;
+    bottom: -6svh;
+    width: clamp(260px, 44svh, 500px);
+    --palm-rotation: -35deg;
+  }
+
+  .home-intro__palm--right-middle {
+    right: -10vw;
+    bottom: -10svh;
+    width: clamp(150px, 20svh, 230px);
+    --palm-rotation: -25deg;
+  }
+
+  .home-intro__palm--right-outer {
+    right: -25svh;
+    bottom: -3svh;
+    width: clamp(125px, 15svh, 190px);
+    --palm-rotation: -55deg;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3427,33 +3463,38 @@ img {
   }
 
   .home-intro__palm--left-outer {
-    bottom: 15px;
-    left: -25px;
-    width: clamp(105px, 29vw, 120px);
+    left: -38svh;
+    bottom: -13svh;
+    width: clamp(210px, 43svh, 390px);
+    --palm-rotation: 28deg;
   }
 
   .home-intro__palm--left-inner {
-    bottom: -35px;
-    left: 36px;
-    width: clamp(72px, 21vw, 88px);
+    left: -8vw;
+    bottom: -7svh;
+    width: clamp(120px, 17svh, 180px);
+    --palm-rotation: 53deg;
   }
 
   .home-intro__palm--right-inner {
-    right: 26%;
-    bottom: -20px;
-    width: clamp(72px, 21vw, 88px);
+    right: -49svh;
+    bottom: -3svh;
+    width: clamp(210px, 43svh, 390px);
+    --palm-rotation: -35deg;
   }
 
   .home-intro__palm--right-middle {
-    right: 10px;
-    bottom: -5px;
-    width: clamp(105px, 29vw, 120px);
+    right: -10vw;
+    bottom: -6svh;
+    width: clamp(130px, 18svh, 170px);
+    --palm-rotation: -25deg;
   }
 
   .home-intro__palm--right-outer {
-    right: -20px;
-    bottom: 40px;
-    width: clamp(84px, 24vw, 100px);
+    right: -24svh;
+    bottom: 0;
+    width: clamp(100px, 15svh, 150px);
+    --palm-rotation: -55deg;
   }
 
   .brand-lockup {
