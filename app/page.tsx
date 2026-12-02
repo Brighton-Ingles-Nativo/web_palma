@@ -3,16 +3,13 @@ import Link from "next/link";
 import { activeProjects, advances } from "@/lib/data";
 import { ContactPrompt } from "@/components/contact-prompt";
 import { HomeIntro } from "@/components/home-intro";
+import { HomeProjects } from "@/components/home-projects";
 import { HomeStatement } from "@/components/home-statement";
 import { Icon } from "@/components/icon";
-import { ProjectCard } from "@/components/project-card";
 import { ProjectExplorer } from "@/components/project-explorer";
 import { SectionTitle } from "@/components/section-title";
 
 export default function Home() {
-  const featuredProjects = ["puerto-madero", "hacienda-la-ensenada", "illary"]
-    .map((slug) => activeProjects.find((project) => project.slug === slug))
-    .filter((project) => project !== undefined);
   const featuredAdvances = ["madero-portico.webp", "illary-tuberias.webp"]
     .map((image) => advances.find((advance) => advance.image.endsWith(image)))
     .filter((advance) => advance !== undefined);
@@ -21,24 +18,7 @@ export default function Home() {
     <main>
       <HomeIntro />
       <HomeStatement />
-
-      <section className="featured-projects page-wrap">
-        <div className="featured-projects__heading">
-          <SectionTitle
-            id="featured-projects-title"
-            title="Un lugar para cada plan de vida."
-            description="Tu casa cerca del mar, un nuevo comienzo en la ciudad o una escapada al campo. Descubre los proyectos de Palma del Río."
-          />
-          <Link className="text-link" href="/proyectos">
-            Ver todos los proyectos <Icon name="arrow-right" />
-          </Link>
-        </div>
-        <div className="featured-projects__grid" id="proyectos">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
+      <HomeProjects projects={activeProjects} />
 
       <ProjectExplorer
         projects={activeProjects}

@@ -6,11 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const palms = [
-  { id: "left-outer", side: "left", mirrored: false },
-  { id: "left-inner", side: "left", mirrored: true },
-  { id: "right-inner", side: "right", mirrored: true },
-  { id: "right-middle", side: "right", mirrored: false },
-  { id: "right-outer", side: "right", mirrored: false },
+  { id: "left-outer", side: "left", mirrored: false, scrollDuration: 0.68 },
+  { id: "left-inner", side: "left", mirrored: true, scrollDuration: 1.05 },
+  { id: "right-inner", side: "right", mirrored: true, scrollDuration: 0.82 },
+  { id: "right-middle", side: "right", mirrored: false, scrollDuration: 0.95 },
+  { id: "right-outer", side: "right", mirrored: false, scrollDuration: 0.74 },
 ] as const;
 
 export function HomeIntro() {
@@ -69,12 +69,15 @@ export function HomeIntro() {
         });
       }
 
-      timeline.to(palmElements, {
-        x: (_, palm) => (palm.dataset.side === "left" ? -1 : 1) * exitDistance(palm),
-        y: (_, palm) => exitDistance(palm),
-        duration: 1.05,
-        ease: "none",
-      }, 0);
+      palmElements.forEach((palm) => {
+        const distance = exitDistance(palm);
+        timeline.to(palm, {
+          x: (palm.dataset.side === "left" ? -1 : 1) * distance,
+          y: distance,
+          duration: Number(palm.dataset.scrollDuration ?? 1.05),
+          ease: "none",
+        }, 0);
+      });
 
       timeline.to(logo, {
         autoAlpha: 0,
@@ -117,6 +120,7 @@ export function HomeIntro() {
           <div
             className={`home-intro__palm home-intro__palm--${palm.id}${palm.mirrored ? " home-intro__palm--mirrored" : ""}`}
             data-side={palm.side}
+            data-scroll-duration={palm.scrollDuration}
             aria-hidden="true"
             key={palm.id}
           >
