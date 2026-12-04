@@ -503,6 +503,10 @@ img {
   transition: color 180ms ease;
 }
 
+.site-navigation__arrow {
+  display: none;
+}
+
 .site-navigation__link::after {
   position: absolute;
   right: 0;
@@ -3596,37 +3600,117 @@ img {
     display: inline-flex;
   }
 
-  .site-navigation {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    display: none;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px var(--page-gutter) 22px;
+  .site-header--menu-open {
+    background: transparent;
+  }
+
+  .site-header--menu-open .site-header__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-header--menu-open .menu-toggle {
+    position: relative;
+    z-index: 3;
+    border: 0;
+    color: var(--header-text);
     background: var(--header-background);
-    box-shadow: 0 18px 24px var(--shadow-menu-a18);
+  }
+
+  .site-navigation {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    overflow-y: auto;
+    padding: max(96px, calc(74px + env(safe-area-inset-top))) var(--page-gutter)
+      max(30px, env(safe-area-inset-bottom));
+    background: var(--header-background);
+    opacity: 1;
+    pointer-events: none;
+    transform: none;
+    visibility: hidden;
+    overscroll-behavior: contain;
   }
 
   .site-navigation--open {
-    display: flex;
-    flex-direction: column;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .site-navigation--open > .site-navigation__link,
+  .site-navigation--open > .site-navigation__quote {
+    animation: site-navigation-item-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .site-navigation--open > .site-navigation__link:nth-child(1) { animation-delay: 30ms; }
+  .site-navigation--open > .site-navigation__link:nth-child(2) { animation-delay: 72ms; }
+  .site-navigation--open > .site-navigation__link:nth-child(3) { animation-delay: 114ms; }
+  .site-navigation--open > .site-navigation__link:nth-child(4) { animation-delay: 156ms; }
+  .site-navigation--open > .site-navigation__link:nth-child(5) { animation-delay: 198ms; }
+  .site-navigation--open > .site-navigation__link:nth-child(6) { animation-delay: 240ms; }
+  .site-navigation--open > .site-navigation__quote { animation-delay: 282ms; }
+
+  @keyframes site-navigation-item-enter {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   .site-navigation__link {
-    min-height: 52px;
+    display: flex;
+    width: 100%;
+    min-height: clamp(54px, 8svh, 72px);
+    justify-content: space-between;
     border-bottom: 1px solid var(--header-mobile-line);
-    font-size: 13px;
+    color: var(--header-text);
+    font-size: clamp(24px, 6vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
   }
 
   .site-navigation__link::after {
     display: none;
   }
 
+  .site-navigation__arrow {
+    display: block;
+    width: clamp(24px, 5.4vw, 30px);
+    height: clamp(24px, 5.4vw, 30px);
+    flex: 0 0 auto;
+    transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .site-navigation__link:hover .site-navigation__arrow,
+  .site-navigation__link:focus-visible .site-navigation__arrow,
+  .site-navigation__link:active .site-navigation__arrow,
+  .site-navigation__link.is-active .site-navigation__arrow {
+    transform: translateX(7px);
+  }
+
   .site-navigation__quote {
-    align-self: flex-start;
-    margin-top: 16px;
+    width: min(100%, 560px);
+    min-height: 64px;
+    align-self: center;
+    justify-content: center;
+    margin-top: clamp(28px, 6svh, 52px);
+    font-size: 16px;
+  }
+
+  .site-navigation__quote svg {
+    width: 21px;
+    height: 21px;
   }
 
   .explorer-layout {
@@ -3765,6 +3849,21 @@ img {
 
   .contact-main {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) and (prefers-reduced-motion: reduce) {
+  .site-navigation,
+  .site-navigation__arrow,
+  .site-navigation__link,
+  .site-navigation__quote {
+    transition-duration: 0.01ms;
+  }
+
+  .site-navigation--open > .site-navigation__link,
+  .site-navigation--open > .site-navigation__quote {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
   }
 }
 

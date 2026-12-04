@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/icon";
 
 const links = [
@@ -19,8 +19,33 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const closeOnDesktopResize = () => {
+      if (window.innerWidth > 850) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnDesktopResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnDesktopResize);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
+    <header
+      className={"site-header" + (menuOpen ? " site-header--menu-open" : "")}
+    >
       <div className="site-header__inner">
         <Link
           className="brand-lockup"
@@ -67,7 +92,8 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {link.label}
+                <span>{link.label}</span>
+                <Icon name="arrow-right" className="site-navigation__arrow" />
               </Link>
             );
           })}
