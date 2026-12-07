@@ -66,7 +66,7 @@ export function SiteFooter() {
         </div>
       </footer>
 
-      <div className="site-footer-marquee" aria-hidden="true">
+      {/* <div className="site-footer-marquee" aria-hidden="true">
         <div className="site-footer-marquee__track">
           {[0, 1].map((group) => (
             <div className="site-footer-marquee__group" key={group}>
@@ -78,7 +78,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
     </>
   );
 }

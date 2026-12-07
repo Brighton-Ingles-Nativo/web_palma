@@ -87,18 +87,10 @@ export function HomeIntro() {
       }, 0.12);
 
       timeline.fromTo(videoFrame, {
-        scale: 0.5,
-        y: () => stage.clientHeight * 0.72,
+        autoAlpha: 0,
       }, {
-        scale: 1,
-        y: 0,
-        duration: 0.95,
-        ease: "none",
-      }, 0.12);
-
-      timeline.to(videoFrame, {
         autoAlpha: 1,
-        duration: 0.14,
+        duration: 0.32,
         ease: "none",
       }, 0.12);
 

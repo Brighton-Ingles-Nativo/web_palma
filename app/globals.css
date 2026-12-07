@@ -699,8 +699,7 @@ img {
   inset: 0;
   overflow: visible;
   opacity: 0;
-  transform-origin: center;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 
 .home-intro__video {

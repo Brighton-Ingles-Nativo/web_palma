@@ -93,6 +93,7 @@ export function HomeProjects({ projects }: { projects: Project[] }) {
                   </li>
                 ))}
               </ol>
+
             </div>
           </div>
         </div>
