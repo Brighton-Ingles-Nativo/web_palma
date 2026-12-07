@@ -32,23 +32,28 @@ export function HomeIntro() {
     const header = document.querySelector<HTMLElement>(".site-header");
     const motion = gsap.matchMedia();
 
+    let playbackPending = false;
+    const startVideoPlayback = () => {
+      if (!video.paused || playbackPending) return;
+
+      playbackPending = true;
+      video.muted = true;
+      video.autoplay = true;
+      void video.play()
+        .catch(() => undefined)
+        .finally(() => {
+          playbackPending = false;
+        });
+    };
+
+    window.addEventListener("scroll", startVideoPlayback, { passive: true });
+    document.addEventListener("scroll", startVideoPlayback, { capture: true, passive: true });
+    window.addEventListener("wheel", startVideoPlayback, { passive: true });
+    window.addEventListener("touchend", startVideoPlayback, { passive: true });
+    window.addEventListener("pointerup", startVideoPlayback, { passive: true });
+    if (window.scrollY > 0) startVideoPlayback();
+
     motion.add("(prefers-reduced-motion: no-preference)", () => {
-      let playbackPending = false;
-      const startVideoPlayback = () => {
-        if (!video.paused || playbackPending) return;
-
-        playbackPending = true;
-        void video.play()
-          .catch(() => undefined)
-          .finally(() => {
-            playbackPending = false;
-          });
-      };
-      const startPlaybackOnPageScroll = () => startVideoPlayback();
-
-      window.addEventListener("scroll", startPlaybackOnPageScroll, { passive: true });
-      if (window.scrollY > 0) startVideoPlayback();
-
       const palmElements = gsap.utils.toArray<HTMLElement>(
         ".home-intro__palm",
         stage,
@@ -109,12 +114,16 @@ export function HomeIntro() {
       }, 0.12);
 
       return () => {
-        window.removeEventListener("scroll", startPlaybackOnPageScroll);
         if (header) header.inert = false;
       };
     });
 
     return () => {
+      window.removeEventListener("scroll", startVideoPlayback);
+      document.removeEventListener("scroll", startVideoPlayback, true);
+      window.removeEventListener("wheel", startVideoPlayback);
+      window.removeEventListener("touchend", startVideoPlayback);
+      window.removeEventListener("pointerup", startVideoPlayback);
       motion.revert();
       if (header) header.inert = false;
     };
