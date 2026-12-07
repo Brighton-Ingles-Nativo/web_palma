@@ -33,6 +33,22 @@ export function HomeIntro() {
     const motion = gsap.matchMedia();
 
     motion.add("(prefers-reduced-motion: no-preference)", () => {
+      let playbackPending = false;
+      const startVideoPlayback = () => {
+        if (!video.paused || playbackPending) return;
+
+        playbackPending = true;
+        void video.play()
+          .catch(() => undefined)
+          .finally(() => {
+            playbackPending = false;
+          });
+      };
+      const startPlaybackOnPageScroll = () => startVideoPlayback();
+
+      window.addEventListener("scroll", startPlaybackOnPageScroll, { passive: true });
+      if (window.scrollY > 0) startVideoPlayback();
+
       const palmElements = gsap.utils.toArray<HTMLElement>(
         ".home-intro__palm",
         stage,
@@ -52,8 +68,6 @@ export function HomeIntro() {
           end: () => `+=${stage.clientHeight}`,
           scrub: true,
           invalidateOnRefresh: true,
-          onEnter: () => { void video.play().catch(() => undefined); },
-          onEnterBack: () => { void video.play().catch(() => undefined); },
         },
       });
 
@@ -95,6 +109,7 @@ export function HomeIntro() {
       }, 0.12);
 
       return () => {
+        window.removeEventListener("scroll", startPlaybackOnPageScroll);
         if (header) header.inert = false;
       };
     });
